@@ -38,39 +38,61 @@
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
     padding: 0 40px; height: 60px;
-    background: rgba(8,8,8,0.85);
+    background: rgba(8,8,8,0.92);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
   }
-  .nav-logo {
-    display: flex; align-items: center; gap: 10px;
-    text-decoration: none;
-  }
-  .nav-logo-svg { height: 32px; width: auto; }
+  .nav-logo { display: flex; align-items: center; text-decoration: none; }
+  .nav-logo-svg { height: 30px; width: auto; }
   .nav-links { display: flex; gap: 32px; list-style: none; }
   .nav-links a {
     color: var(--muted); text-decoration: none; font-size: 13px;
-    letter-spacing: 0.04em; text-transform: uppercase;
-    transition: color 0.2s;
+    letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--text); }
+
+  /* Hamburger */
+  .nav-hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--text); border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* Mobile menu overlay */
+  .mobile-menu {
+    display: none; position: fixed;
+    top: 60px; left: 0; right: 0; bottom: 0;
+    background: rgba(8,8,8,0.98);
+    backdrop-filter: blur(20px);
+    z-index: 99;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 36px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--muted); text-decoration: none;
+    letter-spacing: -0.5px;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
 
   /* ── HERO ── */
   #hero {
     min-height: 100vh;
     display: flex; flex-direction: column;
     justify-content: flex-end;
-    padding: 0 40px 80px;
+    padding: 80px 40px 80px;
     position: relative;
     border-bottom: 1px solid var(--border);
-  }
-  @media (max-width: 768px) {
-    #hero {
-      min-height: unset !important;
-      padding-top: 90px !important;
-      padding-bottom: 60px !important;
-      justify-content: flex-start !important;
-    }
   }
   .hero-tag {
     font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
@@ -82,24 +104,25 @@
   }
   .hero-name {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(56px, 10vw, 120px);
+    font-size: clamp(52px, 10vw, 120px);
     font-weight: 800; line-height: 0.9;
     letter-spacing: -3px; color: var(--text);
-    margin-bottom: 8px;
+    margin-bottom: 16px;
   }
   .hero-name span { color: var(--accent); }
   .hero-sub {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(22px, 4vw, 48px);
+    font-size: clamp(20px, 4vw, 48px);
     font-weight: 400; color: var(--muted);
-    letter-spacing: -1px; margin-bottom: 40px;
+    letter-spacing: -1px; margin-bottom: 28px;
   }
   .hero-bio {
-    max-width: 560px; color: var(--muted);
+    max-width: 520px; color: var(--muted);
     font-size: 15px; line-height: 1.75;
-    margin-bottom: 48px;
+    margin-bottom: 40px;
   }
   .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 12px 28px; font-size: 13px;
@@ -108,9 +131,7 @@
     font-family: 'Inter', sans-serif; font-weight: 500;
     transition: all 0.2s; cursor: pointer; border: none;
   }
-  .btn-primary {
-    background: var(--accent); color: #080808;
-  }
+  .btn-primary { background: var(--accent); color: #080808; }
   .btn-primary:hover { background: var(--accent2); }
   .btn-outline {
     background: transparent; color: var(--text);
@@ -120,17 +141,15 @@
 
   .hero-stats {
     position: absolute; right: 40px; bottom: 80px;
-    display: flex; flex-direction: column; gap: 32px; align-items: flex-end;
+    display: flex; flex-direction: column; gap: 28px; align-items: flex-end;
   }
   .stat-num {
     font-family: 'Syne', sans-serif;
-    font-size: 40px; font-weight: 800; color: var(--text);
-    line-height: 1;
+    font-size: 40px; font-weight: 800; color: var(--text); line-height: 1;
   }
   .stat-label {
     font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--muted);
-    text-align: right;
+    letter-spacing: 0.1em; color: var(--muted); text-align: right;
   }
 
   /* ── SECTIONS ── */
@@ -145,15 +164,14 @@
   }
   .section-title {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(32px, 5vw, 56px);
+    font-size: clamp(28px, 5vw, 56px);
     font-weight: 700; letter-spacing: -1.5px;
-    line-height: 1; margin-bottom: 60px; color: var(--text);
+    line-height: 1; margin-bottom: 56px; color: var(--text);
   }
 
   /* ── ABOUT ── */
   .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: grid; grid-template-columns: 1fr 1fr;
     gap: 80px; align-items: start;
   }
   .about-text p { color: var(--muted); line-height: 1.85; margin-bottom: 20px; }
@@ -165,185 +183,151 @@
   }
   .about-edu-label {
     font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--accent);
-    margin-bottom: 10px;
+    letter-spacing: 0.1em; color: var(--accent); margin-bottom: 10px;
   }
   .about-edu-name {
     font-family: 'Syne', sans-serif;
-    font-size: 15px; font-weight: 600; color: var(--text);
-    margin-bottom: 4px;
+    font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px;
   }
   .about-edu-detail { font-size: 13px; color: var(--muted); }
-  .about-right { display: flex; flex-direction: column; gap: 20px; }
+  .about-right { display: flex; flex-direction: column; }
   .info-row {
     display: flex; justify-content: space-between; align-items: baseline;
-    padding: 16px 0; border-bottom: 1px solid var(--border);
-    font-size: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px;
   }
   .info-row:last-child { border-bottom: none; }
-  .info-key { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
-  .info-val { color: var(--text); text-align: right; }
+  .info-key { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; flex-shrink: 0; }
+  .info-val { color: var(--text); text-align: right; margin-left: 16px; word-break: break-word; }
 
   /* ── SKILLS ── */
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1px; background: var(--border);
     border: 1px solid var(--border);
   }
   .skill-cell {
-    background: var(--bg);
-    padding: 32px 28px;
-    transition: background 0.2s;
+    background: var(--bg); padding: 28px 24px; transition: background 0.2s;
   }
   .skill-cell:hover { background: var(--bg3); }
-  .skill-icon {
-    font-size: 28px; margin-bottom: 16px; display: block;
-  }
+  .skill-icon { font-size: 26px; margin-bottom: 14px; display: block; }
   .skill-name {
     font-family: 'Syne', sans-serif;
-    font-size: 16px; font-weight: 600;
-    color: var(--text); margin-bottom: 8px;
+    font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px;
   }
   .skill-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
   .tag {
-    font-size: 11px; padding: 3px 10px;
+    font-size: 10px; padding: 3px 8px;
     border: 1px solid var(--border);
     color: var(--muted); border-radius: 2px;
-    text-transform: uppercase; letter-spacing: 0.06em;
+    text-transform: uppercase; letter-spacing: 0.05em;
   }
 
   /* ── PROJECTS ── */
   .projects-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
   .project-card {
     background: var(--bg);
-    display: grid;
-    grid-template-columns: 80px 1fr auto;
-    gap: 32px; align-items: center;
-    padding: 32px 32px;
+    display: grid; grid-template-columns: 64px 1fr auto;
+    gap: 24px; align-items: center;
+    padding: 28px 28px;
     transition: background 0.2s;
     text-decoration: none; color: inherit;
   }
   .project-card:hover { background: var(--bg3); }
   .project-num {
     font-family: 'Syne', sans-serif;
-    font-size: 36px; font-weight: 800;
-    color: var(--faint); line-height: 1;
+    font-size: 32px; font-weight: 800; color: var(--faint); line-height: 1;
   }
   .project-card:hover .project-num { color: var(--accent); }
   .project-name {
     font-family: 'Syne', sans-serif;
-    font-size: 20px; font-weight: 600;
-    color: var(--text); margin-bottom: 6px;
+    font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 6px;
   }
-  .project-desc { font-size: 13px; color: var(--muted); }
+  .project-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
   .project-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
   .badge {
-    font-size: 11px; padding: 3px 10px;
+    font-size: 10px; padding: 3px 8px;
     background: var(--bg3); border: 1px solid var(--border);
     color: var(--muted); border-radius: 2px;
     text-transform: uppercase; letter-spacing: 0.05em;
   }
   .project-arrow-wrap {
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    min-width: 60px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 48px;
   }
-  .project-arrow {
-    font-size: 24px; color: var(--faint);
-    transition: color 0.2s, transform 0.2s;
-  }
+  .project-arrow { font-size: 22px; color: var(--faint); transition: color 0.2s, transform 0.2s; }
   .project-card:hover .project-arrow { color: var(--accent); transform: translate(4px,-4px); }
-  .project-arrow-label {
-    font-size: 10px; color: var(--faint);
-    text-align: center; letter-spacing: 0.03em;
-    white-space: nowrap;
-  }
+  .project-arrow-label { font-size: 9px; color: var(--faint); text-align: center; white-space: nowrap; }
   .project-card:hover .project-arrow-label { color: var(--muted); }
 
   /* ── CERTIFICATIONS ── */
   .certs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 16px;
   }
   .cert-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 28px 24px;
-    transition: border-color 0.2s, background 0.2s;
-    text-decoration: none;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 4px; padding: 24px 20px;
+    transition: border-color 0.2s, background 0.2s; text-decoration: none;
+    display: block;
   }
-  .cert-card:hover {
-    border-color: var(--accent);
-    background: var(--bg2);
-  }
+  .cert-card:hover { border-color: var(--accent); background: var(--bg2); }
   .cert-issuer {
     font-size: 11px; text-transform: uppercase;
-    letter-spacing: 0.1em; color: var(--accent);
-    margin-bottom: 12px;
+    letter-spacing: 0.1em; color: var(--accent); margin-bottom: 10px;
   }
   .cert-name {
     font-family: 'Syne', sans-serif;
-    font-size: 16px; font-weight: 600;
+    font-size: 15px; font-weight: 600;
     color: var(--text); margin-bottom: 8px; line-height: 1.3;
   }
   .cert-date { font-size: 12px; color: var(--muted); }
   .cert-verify {
     display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 16px; font-size: 12px;
-    color: var(--accent); text-decoration: none;
+    margin-top: 14px; font-size: 12px; color: var(--accent);
   }
 
   /* ── CONTACT ── */
   .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: grid; grid-template-columns: 1fr 1fr;
     gap: 80px; align-items: start;
   }
   .contact-headline {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(28px, 4vw, 44px);
+    font-size: clamp(26px, 4vw, 44px);
     font-weight: 700; color: var(--text);
-    letter-spacing: -1px; line-height: 1.1;
-    margin-bottom: 24px;
+    letter-spacing: -1px; line-height: 1.1; margin-bottom: 20px;
   }
   .contact-headline span { color: var(--accent); }
-  .contact-text { color: var(--muted); line-height: 1.8; margin-bottom: 36px; }
-  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-text { color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+  .contact-links { display: flex; flex-direction: column; gap: 10px; }
   .contact-link {
-    display: flex; align-items: center; gap: 16px;
-    padding: 16px 20px;
-    border: 1px solid var(--border);
-    border-radius: 3px; text-decoration: none;
-    color: var(--text); font-size: 14px;
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border: 1px solid var(--border);
+    border-radius: 3px; text-decoration: none; color: var(--text);
     transition: border-color 0.2s, background 0.2s;
   }
   .contact-link:hover { border-color: var(--accent); background: var(--bg2); }
-  .contact-link-icon { font-size: 18px; color: var(--accent); }
+  .contact-link-icon { font-size: 18px; color: var(--accent); flex-shrink: 0; }
   .contact-link-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-  .contact-link-val { color: var(--text); font-size: 14px; }
-  .contact-right { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link-val { color: var(--text); font-size: 13px; word-break: break-all; }
   .contact-big-email {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(18px, 2.5vw, 28px);
+    font-size: clamp(15px, 2vw, 24px);
     font-weight: 700; color: var(--accent);
     text-decoration: none; word-break: break-all;
-    display: block; margin-bottom: 8px;
+    display: block; margin-bottom: 16px;
   }
   .contact-big-email:hover { opacity: 0.8; }
 
   /* ── FOOTER ── */
   footer {
-    padding: 40px;
+    padding: 36px 40px;
     display: flex; justify-content: space-between; align-items: center;
     flex-wrap: wrap; gap: 16px;
   }
-  .footer-logo {
-    display: flex; align-items: center;
-    text-decoration: none;
-  }
+  .footer-logo { display: flex; align-items: center; text-decoration: none; }
   .footer-copy { font-size: 12px; color: var(--faint); }
   .footer-socials { display: flex; gap: 20px; }
   .footer-socials a {
@@ -353,32 +337,83 @@
   }
   .footer-socials a:hover { color: var(--text); }
 
-  /* ── NOISE TEXTURE overlay ── */
+  /* ── NOISE ── */
   body::before {
-    content: '';
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
     opacity: 0.025;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   }
 
   /* ── SCROLL ANIMATIONS ── */
-  .reveal {
-    opacity: 0; transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  /* ── RESPONSIVE ── */
+  /* ════════════════════════════
+     RESPONSIVE — TABLET 768-1024
+     ════════════════════════════ */
+  @media (max-width: 1024px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { display: none; }
+    .about-grid { gap: 48px; }
+    .contact-grid { gap: 48px; }
+  }
+
+  /* ════════════════════
+     RESPONSIVE — MOBILE
+     ════════════════════ */
   @media (max-width: 768px) {
+    /* Nav */
     nav { padding: 0 20px; }
     .nav-links { display: none; }
-    #hero { padding: 0 20px 60px; }
+    .nav-hamburger { display: flex; }
+
+    /* Hero */
+    #hero {
+      min-height: auto;
+      padding: 90px 20px 60px;
+      justify-content: flex-start;
+    }
+    .hero-name { font-size: clamp(44px, 14vw, 72px); letter-spacing: -2px; }
+    .hero-sub { font-size: clamp(18px, 6vw, 28px); margin-bottom: 20px; }
+    .hero-bio { font-size: 14px; margin-bottom: 32px; }
+    .hero-actions { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
     .hero-stats { display: none; }
-    section { padding: 64px 20px; }
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-    .project-card { grid-template-columns: 48px 1fr; gap: 16px; padding: 20px; }
+
+    /* Sections */
+    section { padding: 56px 20px; }
+    .section-title { margin-bottom: 36px; }
+
+    /* About */
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+
+    /* Skills */
+    .skills-grid { grid-template-columns: 1fr; }
+
+    /* Projects */
+    .project-card {
+      grid-template-columns: 44px 1fr;
+      gap: 14px; padding: 20px 16px;
+    }
     .project-arrow-wrap { display: none; }
-    footer { padding: 24px 20px; flex-direction: column; text-align: center; }
+    .project-num { font-size: 26px; }
+    .project-name { font-size: 15px; }
+    .project-desc { font-size: 12px; }
+
+    /* Certs */
+    .certs-grid { grid-template-columns: 1fr; }
+
+    /* Contact */
+    .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+    .contact-big-email { font-size: 14px; }
+
+    /* Footer */
+    footer { padding: 24px 20px; flex-direction: column; text-align: center; gap: 12px; }
+    .footer-socials { justify-content: center; }
+  }
+
+  @media (max-width: 400px) {
+    .hero-name { font-size: 40px; }
   }
 </style>
 </head>
@@ -388,19 +423,13 @@
 <nav>
   <a href="#hero" class="nav-logo">
     <svg class="nav-logo-svg" viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Bracket left -->
-      <path d="M8 4 L2 16 L8 28" stroke="#c8f542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <!-- A -->
+      <path d="M8 4 L2 16 L8 28" stroke="#b388ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       <text x="14" y="23" font-family="Syne, sans-serif" font-weight="800" font-size="20" fill="#f0ede8" letter-spacing="-0.5">AJ</text>
-      <!-- dot accent -->
-      <circle cx="50" cy="25" r="2.5" fill="#c8f542"/>
-      <!-- divider -->
+      <circle cx="50" cy="25" r="2.5" fill="#b388ff"/>
       <line x1="58" y1="8" x2="58" y2="24" stroke="#333" stroke-width="1.2"/>
-      <!-- D+D combo mark (designer+developer) -->
       <text x="63" y="17" font-family="Inter, sans-serif" font-weight="400" font-size="7" fill="#888" letter-spacing="0.08em">DESIGNER</text>
       <text x="63" y="26" font-family="Inter, sans-serif" font-weight="400" font-size="7" fill="#888" letter-spacing="0.08em">DEVELOPER</text>
-      <!-- Bracket right -->
-      <path d="M112 4 L118 16 L112 28" stroke="#c8f542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M112 4 L118 16 L112 28" stroke="#b388ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </svg>
   </a>
   <ul class="nav-links">
@@ -410,7 +439,19 @@
     <li><a href="#certifications">Certs</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mob-link">About</a>
+  <a href="#skills" class="mob-link">Skills</a>
+  <a href="#projects" class="mob-link">Projects</a>
+  <a href="#certifications" class="mob-link">Certs</a>
+  <a href="#contact" class="mob-link">Contact</a>
+</div>
 
 <!-- HERO -->
 <section id="hero">
@@ -425,7 +466,6 @@
     <a href="#projects" class="btn btn-primary">View My Work ↓</a>
     <a href="#contact" class="btn btn-outline">Get In Touch</a>
   </div>
-
   <div class="hero-stats">
     <div>
       <div class="stat-num">2+</div>
@@ -447,20 +487,14 @@
   <div class="section-eye">About</div>
   <div class="about-grid">
     <div class="about-text reveal">
-      <p>
-        I'm <strong>Anup Parmeshwar Jadhav</strong>, a B.Tech student in <strong>Electronics and Computer Engineering</strong> at MIT, Chhatrapati Sambhajinagar.
-      </p>
-      <p>
-        My journey started with freelance design — creating interfaces, logos, brand visuals, and video content. Now I'm expanding into <strong>full-stack web development</strong>, blending creative design with engineering to build end-to-end digital solutions.
-      </p>
-      <p>
-        I work with Figma, Canva, and DaVinci Resolve for design and video. On the dev side, I'm deep into HTML, CSS, JavaScript and working toward React + Node.js.
-      </p>
+      <p>I'm <strong>Anup Parmeshwar Jadhav</strong>, a B.Tech student in <strong>Electronics and Computer Engineering</strong> at MIT, Chhatrapati Sambhajinagar.</p>
+      <p>My journey started with freelance design — creating interfaces, logos, brand visuals, and video content. Now I'm expanding into <strong>full-stack web development</strong>, blending creative design with engineering to build end-to-end digital solutions.</p>
+      <p>I work with Figma, Canva, and DaVinci Resolve for design and video. On the dev side, I'm deep into HTML, CSS, JavaScript and working toward React + Node.js.</p>
       <div class="about-edu">
         <div class="about-edu-label">🎓 Education</div>
         <div class="about-edu-name">B.Tech — Electronics and Computer Engineering</div>
         <div class="about-edu-detail">Maharashtra Institute of Technology, Aurangabad · 2023–2028</div>
-        <div class="about-edu-detail" style="margin-top:6px; font-size:12px; color:#555;">Dr. Babasaheb Ambedkar Marathwada University</div>
+        <div class="about-edu-detail" style="margin-top:6px;font-size:12px;color:#555;">Dr. Babasaheb Ambedkar Marathwada University</div>
       </div>
     </div>
     <div class="about-right reveal">
@@ -490,7 +524,7 @@
       </div>
       <div class="info-row">
         <span class="info-key">Status</span>
-        <span class="info-val" style="color: var(--accent);">● Open to opportunities</span>
+        <span class="info-val" style="color:var(--accent);">● Open to opportunities</span>
       </div>
     </div>
   </div>
@@ -506,17 +540,9 @@
       <div class="skill-name">Full Stack Development</div>
       <div class="skill-desc">Building complete web solutions from frontend to backend — clean UI, robust APIs, and database integration.</div>
       <div class="skill-tags">
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">Python</span>
-        <span class="tag">Node.js</span>
-        <span class="tag">Express.js</span>
-        <span class="tag">Django</span>
-        <span class="tag">Spring</span>
-        <span class="tag">SQL</span>
-        <span class="tag">MongoDB</span>
-        <span class="tag">Frontend</span>
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        <span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">Express.js</span>
+        <span class="tag">Django</span><span class="tag">Spring</span><span class="tag">SQL</span><span class="tag">MongoDB</span>
       </div>
     </div>
     <div class="skill-cell reveal">
@@ -524,9 +550,7 @@
       <div class="skill-name">UI/UX Design</div>
       <div class="skill-desc">Designing intuitive, user-centered interfaces with a focus on visual hierarchy and flow.</div>
       <div class="skill-tags">
-        <span class="tag">Figma</span>
-        <span class="tag">Wireframing</span>
-        <span class="tag">Prototyping</span>
+        <span class="tag">Figma</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span>
       </div>
     </div>
     <div class="skill-cell reveal">
@@ -534,9 +558,7 @@
       <div class="skill-name">Video Editing</div>
       <div class="skill-desc">YouTube videos, Instagram Reels, cinematic transitions and professional content editing.</div>
       <div class="skill-tags">
-        <span class="tag">DaVinci Resolve</span>
-        <span class="tag">Reels</span>
-        <span class="tag">Cinematics</span>
+        <span class="tag">DaVinci Resolve</span><span class="tag">Reels</span><span class="tag">Cinematics</span>
       </div>
     </div>
     <div class="skill-cell reveal">
@@ -544,9 +566,7 @@
       <div class="skill-name">Graphic Design</div>
       <div class="skill-desc">Thumbnails, product ads, posters, and brand visuals for clients across industries.</div>
       <div class="skill-tags">
-        <span class="tag">Canva Pro</span>
-        <span class="tag">Photoshop</span>
-        <span class="tag">Branding</span>
+        <span class="tag">Canva Pro</span><span class="tag">Photoshop</span><span class="tag">Branding</span>
       </div>
     </div>
     <div class="skill-cell reveal">
@@ -554,9 +574,7 @@
       <div class="skill-name">Logo Design</div>
       <div class="skill-desc">Illustrated and modern minimalist logos for websites, products, and personal brands.</div>
       <div class="skill-tags">
-        <span class="tag">Illustrative</span>
-        <span class="tag">Minimalist</span>
-        <span class="tag">Brand Identity</span>
+        <span class="tag">Illustrative</span><span class="tag">Minimalist</span><span class="tag">Brand Identity</span>
       </div>
     </div>
     <div class="skill-cell reveal">
@@ -564,9 +582,7 @@
       <div class="skill-name">AI & Data Science</div>
       <div class="skill-desc">Academic foundation in neural networks, data engineering, and generative AI tools.</div>
       <div class="skill-tags">
-        <span class="tag">Python</span>
-        <span class="tag">Gen AI</span>
-        <span class="tag">TensorFlow</span>
+        <span class="tag">Python</span><span class="tag">Gen AI</span><span class="tag">TensorFlow</span>
       </div>
     </div>
   </div>
@@ -578,93 +594,103 @@
   <h2 class="section-title">Selected Work</h2>
   <div class="projects-list">
 
-    <a href="https://www.linkedin.com/posts/anup-jadhav-2b1325285_thirdwavecoffee-under25-activity-7247809044579581954-vgJa" target="_blank" class="project-card reveal">
+    <a href="https://github.com/anoopp0/smart-waste-bin-iot" target="_blank" class="project-card reveal">
       <div class="project-num">01</div>
       <div>
-        <div class="project-name">Third Wave Coffee — App UI Redesign</div>
-        <div class="project-desc">Redesigned the Third Wave Coffee app experience — Menu Screen, User Profile, and Order Cart — for a premium, dark-mode cafe aesthetic. Focused on clean typography, visual hierarchy, and smooth navigation flow to enhance the end-to-end ordering experience.</div>
+        <div class="project-name">Smart Bin — IoT Waste Management System</div>
+        <div class="project-desc">Built an IoT-powered smart waste bin that monitors fill levels in real time using ultrasonic sensors and alerts when full. The system transmits data wirelessly and displays live status on a dashboard — combining embedded systems with practical sustainability tech.</div>
         <div class="project-badges">
-          <span class="badge">Figma</span>
-          <span class="badge">UI/UX Design</span>
-          <span class="badge">Mobile App</span>
-          <span class="badge">Dark Mode</span>
-          <span class="badge">Prototyping</span>
+          <span class="badge">IoT</span><span class="badge">Arduino</span><span class="badge">C++</span><span class="badge">Ultrasonic Sensor</span><span class="badge">Embedded Systems</span><span class="badge">GitHub</span>
         </div>
       </div>
       <div class="project-arrow-wrap">
         <div class="project-arrow">↗</div>
-        <div class="project-arrow-label">(View on LinkedIn)</div>
+        <div class="project-arrow-label">GitHub</div>
+      </div>
+    </a>
+
+    <a href="https://www.figma.com/design/Wb3H81Ga8Q44jvbN1ALyvT/Restaurant-Home-Page--ad-?node-id=5-123&t=IBy6QIpofgsz7Esu-1" target="_blank" class="project-card reveal">
+      <div class="project-num">02</div>
+      <div>
+        <div class="project-name">Restaurant Landing Page — UI Design</div>
+        <div class="project-desc">Designed a fully responsive restaurant landing page UI in Figma — featuring a hero section, menu highlights, ambience gallery, and reservation CTA. Focused on warm visual language, elegant typography, and a seamless user journey from first impression to booking.</div>
+        <div class="project-badges">
+          <span class="badge">Figma</span><span class="badge">UI Design</span><span class="badge">Landing Page</span><span class="badge">Web Design</span><span class="badge">Prototyping</span>
+        </div>
+      </div>
+      <div class="project-arrow-wrap">
+        <div class="project-arrow">↗</div>
+        <div class="project-arrow-label">Figma</div>
+      </div>
+    </a>
+
+    <a href="https://www.linkedin.com/posts/anup-jadhav-2b1325285_thirdwavecoffee-under25-activity-7247809044579581954-vgJa" target="_blank" class="project-card reveal">
+      <div class="project-num">03</div>
+      <div>
+        <div class="project-name">Third Wave Coffee — App UI Redesign</div>
+        <div class="project-desc">Redesigned the Third Wave Coffee app — Menu Screen, User Profile, and Order Cart — for a premium dark-mode cafe aesthetic. Clean typography, visual hierarchy, and smooth navigation flow.</div>
+        <div class="project-badges">
+          <span class="badge">Figma</span><span class="badge">UI/UX</span><span class="badge">Mobile App</span><span class="badge">Dark Mode</span>
+        </div>
+      </div>
+      <div class="project-arrow-wrap">
+        <div class="project-arrow">↗</div>
+        <div class="project-arrow-label">LinkedIn</div>
       </div>
     </a>
 
     <a href="https://www.linkedin.com/posts/anup-jadhav-2b1325285_designed-a-demo-menu-card-for-under-25-universe-activity-7270679409995505665-0pDA" target="_blank" class="project-card reveal">
-      <div class="project-num">02</div>
-      <div>
-        <div class="project-name">Under 25 Universe — Demo Restaurant Menu</div>
-        <div class="project-desc">Designed a visually appealing demo restaurant menu card for Under 25 Universe. Crafted with carefully chosen fonts, a structured layout, and branded stickers to reflect a youthful, vibrant identity. Delivered as a complete print-ready and digital design asset.</div>
-        <div class="project-badges">
-          <span class="badge">Canva</span>
-          <span class="badge">Graphic Design</span>
-          <span class="badge">Print Design</span>
-          <span class="badge">Branding</span>
-          <span class="badge">Typography</span>
-        </div>
-      </div>
-      <div class="project-arrow-wrap">
-        <div class="project-arrow">↗</div>
-        <div class="project-arrow-label">(View on LinkedIn)</div>
-      </div>
-    </a>
-
-    <a href="https://www.linkedin.com/in/anup-jadhav-2b1325285/" target="_blank" class="project-card reveal">
-      <div class="project-num">03</div>
-      <div>
-        <div class="project-name">MakeMyTrip — Lakshadweep Trip Advertisement</div>
-        <div class="project-desc">Created a travel advertisement visual for MakeMyTrip promoting a Lakshadweep trip package. Designed for social media with striking visuals, bold call-to-action copy, and travel-themed composition — blending photography editing with brand-consistent design language.</div>
-        <div class="project-badges">
-          <span class="badge">Canva Pro</span>
-          <span class="badge">Photoshop</span>
-          <span class="badge">Ad Design</span>
-          <span class="badge">Social Media</span>
-          <span class="badge">Travel Branding</span>
-        </div>
-      </div>
-      <div class="project-arrow-wrap">
-        <div class="project-arrow">↗</div>
-        <div class="project-arrow-label">(View on LinkedIn)</div>
-      </div>
-    </a>
-
-    <a href="https://www.linkedin.com/in/anup-jadhav-2b1325285/" target="_blank" class="project-card reveal">
       <div class="project-num">04</div>
       <div>
-        <div class="project-name">Gujarat Tourism — Article & Visual Feature</div>
-        <div class="project-desc">Authored and designed a feature article on Gujarat Tourism for Under 25 Universe. Combined editorial writing with visual design — curating images, layout, and content flow to engage a young audience. A blend of content creation, research, and graphic storytelling.</div>
+        <div class="project-name">Under 25 Universe — Demo Restaurant Menu</div>
+        <div class="project-desc">Designed a visually appealing demo restaurant menu card. Crafted with carefully chosen fonts, structured layout, and branded stickers for a youthful identity.</div>
         <div class="project-badges">
-          <span class="badge">Content Writing</span>
-          <span class="badge">Canva</span>
-          <span class="badge">Editorial Design</span>
-          <span class="badge">Under 25</span>
-          <span class="badge">Visual Storytelling</span>
+          <span class="badge">Canva</span><span class="badge">Graphic Design</span><span class="badge">Print Design</span><span class="badge">Branding</span>
         </div>
       </div>
       <div class="project-arrow-wrap">
         <div class="project-arrow">↗</div>
-        <div class="project-arrow-label">(View on LinkedIn)</div>
+        <div class="project-arrow-label">LinkedIn</div>
       </div>
     </a>
 
-    <div class="project-card reveal" style="cursor: default;">
+    <a href="https://www.linkedin.com/in/anup-jadhav-2b1325285/" target="_blank" class="project-card reveal">
       <div class="project-num">05</div>
       <div>
-        <div class="project-name">Brand Thumbnails & Product Ads</div>
-        <div class="project-desc">Designed a range of YouTube thumbnails, product advertisements, and promotional posters for brands including MakeMyTrip, Yardley London, and Third Wave Coffee. Each piece tailored to platform specifications with strong visual impact and audience-focused composition.</div>
+        <div class="project-name">MakeMyTrip — Lakshadweep Trip Ad</div>
+        <div class="project-desc">Created a travel advertisement visual promoting a Lakshadweep trip package — striking visuals, bold CTA copy, and travel-themed composition for social media.</div>
         <div class="project-badges">
-          <span class="badge">Photoshop</span>
-          <span class="badge">Canva Pro</span>
-          <span class="badge">Thumbnail Design</span>
-          <span class="badge">Product Ads</span>
-          <span class="badge">Brand Visuals</span>
+          <span class="badge">Canva Pro</span><span class="badge">Photoshop</span><span class="badge">Ad Design</span><span class="badge">Social Media</span>
+        </div>
+      </div>
+      <div class="project-arrow-wrap">
+        <div class="project-arrow">↗</div>
+        <div class="project-arrow-label">LinkedIn</div>
+      </div>
+    </a>
+
+    <a href="https://www.linkedin.com/in/anup-jadhav-2b1325285/" target="_blank" class="project-card reveal">
+      <div class="project-num">06</div>
+      <div>
+        <div class="project-name">Gujarat Tourism — Article & Visual Feature</div>
+        <div class="project-desc">Authored and designed a feature article for Under 25 Universe. Combined editorial writing with visual design — curating images, layout, and content for a young audience.</div>
+        <div class="project-badges">
+          <span class="badge">Content Writing</span><span class="badge">Canva</span><span class="badge">Editorial Design</span><span class="badge">Under 25</span>
+        </div>
+      </div>
+      <div class="project-arrow-wrap">
+        <div class="project-arrow">↗</div>
+        <div class="project-arrow-label">LinkedIn</div>
+      </div>
+    </a>
+
+    <div class="project-card reveal" style="cursor:default;">
+      <div class="project-num">07</div>
+      <div>
+        <div class="project-name">Brand Thumbnails & Product Ads</div>
+        <div class="project-desc">Designed YouTube thumbnails, product ads, and promotional posters for brands including MakeMyTrip, Yardley London, and Third Wave Coffee.</div>
+        <div class="project-badges">
+          <span class="badge">Photoshop</span><span class="badge">Canva Pro</span><span class="badge">Thumbnail Design</span><span class="badge">Brand Visuals</span>
         </div>
       </div>
       <div class="project-arrow-wrap"></div>
@@ -678,35 +704,29 @@
   <div class="section-eye">Certifications</div>
   <h2 class="section-title">Credentials</h2>
   <div class="certs-grid">
-
     <a href="https://www.mygreatlearning.com/certificate/BCBWLAJY" target="_blank" class="cert-card reveal">
       <div class="cert-issuer">Great Learning</div>
       <div class="cert-name">Front End Development — CSS</div>
       <div class="cert-date">Issued June 2026</div>
       <div class="cert-verify">Verify Certificate ↗</div>
     </a>
-
     <a href="https://www.linkedin.com/learning/certificates/2e579e0ad5eca0457cde7f95fb271166b361c5dc6cf7d007a3343e6afc65cc02" target="_blank" class="cert-card reveal">
       <div class="cert-issuer">LinkedIn Learning</div>
       <div class="cert-name">Generative AI — Fundamentals & Applications</div>
       <div class="cert-date">Issued 2024</div>
       <div class="cert-verify">Verify Certificate ↗</div>
     </a>
-
     <div class="cert-card reveal">
       <div class="cert-issuer">Google / Coursera</div>
       <div class="cert-name">UI/UX Design Professional Certificate</div>
       <div class="cert-date">2026</div>
     </div>
-
     <div class="cert-card reveal">
       <div class="cert-issuer">Google Digital Garage</div>
       <div class="cert-name">Fundamentals of Digital Marketing</div>
       <div class="cert-date">2026</div>
     </div>
-
   </div>
-
 </section>
 
 <!-- CONTACT -->
@@ -715,11 +735,9 @@
   <div class="contact-grid">
     <div class="reveal">
       <h2 class="contact-headline">Let's build<br>something <span>great.</span></h2>
-      <p class="contact-text">
-        Open to freelance design projects, UI/UX work, web development gigs, and internship opportunities. Let's connect and create something worth remembering.
-      </p>
+      <p class="contact-text">Open to freelance design projects, UI/UX work, web development gigs, and internship opportunities. Let's connect and create something worth remembering.</p>
       <a href="mailto:anupjadhav1203@gmail.com" class="contact-big-email">anupjadhav1203@gmail.com</a>
-      <a href="mailto:anupjadhav1203@gmail.com" class="btn btn-primary" style="display:inline-flex; margin-top:16px;">✉ Send a Message</a>
+      <a href="mailto:anupjadhav1203@gmail.com" class="btn btn-primary" style="display:inline-flex;">✉ Send a Message</a>
     </div>
     <div class="contact-links reveal">
       <a href="mailto:anupjadhav1203@gmail.com" class="contact-link">
@@ -729,11 +747,11 @@
           <div class="contact-link-val">anupjadhav1203@gmail.com</div>
         </div>
       </a>
-      <a href="https://www.linkedin.com/in/anup-jadhav-2b1325285" target="_blank" class="contact-link">
+      <a href="https://www.linkedin.com/in/anup-jadhav-2b1325285/" target="_blank" class="contact-link">
         <span class="contact-link-icon">💼</span>
         <div>
           <div class="contact-link-label">LinkedIn</div>
-          <div class="contact-link-val">anup-jadhav-2b1325285</div>
+          <div class="contact-link-val">Anup Jadhav</div>
         </div>
       </a>
       <a href="https://github.com/anoopp0" target="_blank" class="contact-link">
@@ -743,13 +761,13 @@
           <div class="contact-link-val">@anoopp0</div>
         </div>
       </a>
-      <div class="contact-link" style="cursor:default; opacity:0.5;">
+      <a href="https://shared.under25universe.com/bFFk" target="_blank" class="contact-link">
         <span class="contact-link-icon">🔗</span>
         <div>
           <div class="contact-link-label">Under 25</div>
           <div class="contact-link-val">@anuppxx</div>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -757,34 +775,51 @@
 <!-- FOOTER -->
 <footer>
   <a href="#hero" class="footer-logo">
-    <svg viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:28px;width:auto;">
-      <path d="M8 4 L2 16 L8 28" stroke="#c8f542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <svg viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:26px;width:auto;">
+      <path d="M8 4 L2 16 L8 28" stroke="#b388ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       <text x="14" y="23" font-family="Syne, sans-serif" font-weight="800" font-size="20" fill="#f0ede8" letter-spacing="-0.5">AJ</text>
-      <circle cx="50" cy="25" r="2.5" fill="#c8f542"/>
+      <circle cx="50" cy="25" r="2.5" fill="#b388ff"/>
       <line x1="58" y1="8" x2="58" y2="24" stroke="#333" stroke-width="1.2"/>
       <text x="63" y="17" font-family="Inter, sans-serif" font-weight="400" font-size="7" fill="#888" letter-spacing="0.08em">DESIGNER</text>
       <text x="63" y="26" font-family="Inter, sans-serif" font-weight="400" font-size="7" fill="#888" letter-spacing="0.08em">DEVELOPER</text>
-      <path d="M112 4 L118 16 L112 28" stroke="#c8f542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M112 4 L118 16 L112 28" stroke="#b388ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </svg>
   </a>
   <span class="footer-copy">© 2026 Anup Jadhav — every pixel tells a story.</span>
   <div class="footer-socials">
-    <a href="https://www.linkedin.com/in/anup-jadhav-2b1325285" target="_blank">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/anup-jadhav-2b1325285/" target="_blank">LinkedIn</a>
     <a href="https://github.com/anoopp0" target="_blank">GitHub</a>
   </div>
 </footer>
 
 <script>
+  // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e, i) => {
       if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08 });
   reveals.forEach(el => io.observe(el));
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
 </script>
 
 </body>
